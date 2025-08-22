@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sanam-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: NEWSAPI_KEY
+        sync: false
+      - key: FINNHUB_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: YAHOO_REGION
+        value: "US"
+      - key: YAHOO_LANG
+        value: "en-US"
